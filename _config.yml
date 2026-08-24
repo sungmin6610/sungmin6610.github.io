@@ -38,7 +38,7 @@ theme_config:
   # options for "home" page
   home:
     title_projects: Projects
-    title_portfolio: Portfolio / Core Domains
+    title_portfolio: Core Domains
     title_games: Game Development
     title_blog: Blog / Study Archive
     title_misc_list: Details

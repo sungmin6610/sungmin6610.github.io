@@ -5,19 +5,47 @@ date: 2026-05-08
 permalink: /semiconductor-hub/
 ---
 
-## 🏭 반도체 장비 데이터 관리 및 분석 로드맵
-이 페이지는 반도체 제조 공정 및 장비에서 발생하는 센서, 로그, 재고 데이터를 효율적으로 수집, 분석 및 SQL로 관리하기 위한 학습 기록 허브입니다.
+## 🏭 반도체 장비 데이터 관리 및 SQL 분석 로드맵
+이 페이지는 반도체 제조 장비(Etch, CVD, Clean, Inspection) 마스터 데이터, 엔지니어 사용 이력, 설비 유지보수(PM/BM) 로그 및 공정 센서 시계열 데이터를 관리하기 위한 SQL 데이터베이스 설계와 분석 기록을 모아둔 통합 허브 페이지입니다.
 
-### 1. 반도체 장비 및 공정 데이터 이해
-- **공정 파라미터 분석**: 온도, 압력, 가스 유량, 진공도 등 센서 시계열 데이터 이해
-- **장비 로그(Log) 수집 및 파싱**: 비정형 텍스트/CSV 로그 데이터의 정제 및 ETL 파이프라인
-- **이상 감지(FDC / Fault Detection & Classification)**: 공정 이상 패턴 및 챔버 툴 이상 모니터링
+---
 
-### 2. SQL 기반 데이터베이스 구축 및 관리
-- **관계형 DB 모델링**: RDBMS(MySQL, PostgreSQL) 테이블 정규화 및 ERD 설계
-- **쿼리 최적화**: 대용량 로그 데이터 조회를 위한 인덱스 설계 및 집계 쿼리 최적화
-- **자재/부품 관리 DB**: 부품 수명 주기(Life Cycle), 납품 이력 및 안전 재고 추적 관리
+### 1. 스키마 설계 및 데이터 조작 (DDL & DML)
+* [[SQL] 반도체 장비 DB 스키마 설계 및 DDL/DML 데이터 조작과 정규화 리팩토링]({% post_url 2026-05-10-sql-ddl-dml-semicon-schema %})
+  - 기본키(PK), 외래키(FK), `NOT NULL`, `CHECK` 무결성 제약조건
+  - 장비(`Equipment`), 사용자(`EquipmentUser`), 사용 로그(`UsageLog`) 테이블 정의 DDL
+  - 데이터 조작어(`INSERT`, `UPDATE`, `DELETE`)를 통한 장비 상태 관리
+  - 부서(`Department`) 테이블 분리 및 제3정규형(3NF) 스키마 리팩토링
 
-### 3. 실무 프로젝트 및 연계 실습
-- **[STMS2 프로젝트](/STMS2/)**: 반도체 장비 부품 납품명세서 자동화 및 재고 관리 시스템
-- **데이터 시각화 대시보드**: Python & BI 툴을 연계한 실시간 수율/가동률 모니터링
+---
+
+### 2. 데이터 집계 및 통계 요약 (GROUP BY & Aggregation)
+* [[SQL] GROUP BY와 집계 함수 및 HAVING 절을 활용한 설비/공정 통계 분석]({% post_url 2026-05-10-sql-groupby-aggregation-semicon %})
+  - 5대 집계 함수(`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`)
+  - `GROUP BY` 절을 활용한 장비별/사용자별 가동 건수 집계
+  - `WHERE` (행 사전 필터링) vs `HAVING` (그룹 사후 필터링) 동작 메커니즘 분석
+  - 다빈도 사용 설비 및 활성 엔지니어 추출 쿼리
+
+---
+
+### 3. 관계형 조인 및 유휴 설비 분석 (JOIN Queries)
+* [[SQL] INNER JOIN과 LEFT OUTER JOIN을 활용한 반도체 장비-엔지니어-로그 관계형 데이터 분석]({% post_url 2026-05-10-sql-joins-semicon-equipment %})
+  - `INNER JOIN`: 실제 사용 이력이 존재하는 유효 가동 데이터 매칭
+  - `LEFT OUTER JOIN`: 미가동/유휴(Idle) 장비 및 미사용 사용자 식별 (`IS NULL` 패턴)
+  - 엔지니어 + 장비 마스터 + 사용 로그 3개 테이블 다중 조인(3-Way JOIN) 및 복합 통계
+
+---
+
+### 4. 설비 유지보수 및 신뢰성 지표 관리 (Maintenance & Reliability)
+* [[SQL] 설비 유지보수 로그(MaintenanceLog) 설계 및 예방보전/고장 이력 데이터 분석]({% post_url 2026-05-10-sql-maintenancelog-reliability %})
+  - 정기 예방점검(PM: Preventive Maintenance) 및 긴급 고장수리(BM) 로그 테이블 설계
+  - 엔지니어별 유지보수 처리 건수 및 워크로드(Workload) 분석
+  - 장비 모델별 고장 빈도 집계 및 최근 정비 일자(`MAX(maintenance_date)`) 추적
+
+---
+
+### 5. 공정 센서 시계열 데이터 및 이상 탐지 (Sensor Data & FDC)
+* [[SQL] 반도체 제조 공정 센서(Sensor) 시계열 데이터 모델링 및 이상 탐지(FDC) 분석]({% post_url 2026-05-10-sql-process-sensor-data-analysis %})
+  - 4대 공정(CVD, Etch, Clean, Inspection) 및 Lot-RunHistory-Sensor 관계형 아키텍처
+  - 챔버 압력, 온도, RF 파워 등 초/분 단위 시계열 데이터 적재
+  - 정상 허용 범위(`normal_min`, `normal_max`) 이탈 센서 이상 탐지(FDC: Fault Detection and Classification) 쿼리

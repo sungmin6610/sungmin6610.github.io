@@ -2,12 +2,6 @@ navbar_entries:
   - title: about
     url: /about/
 
-  - title: blog
-    url: /blog/
-
-  - title: website
-    url: /homepage/
-
 project_entries:
   - title: STMS2 (반도체 부품 재고관리 시스템)
     url: /STMS2/

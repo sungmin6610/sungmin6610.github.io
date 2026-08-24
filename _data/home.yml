@@ -8,6 +8,11 @@ project_entries:
     highlight: Python • Tkinter • Pandas • Automation
     desc: 반도체 장비 부품 납품명세서 자동 파싱, 실시간 안전 재고 관리 및 매출/재고 통계 분석을 제공하는 데스크톱 프로그램
 
+  - title: 반도체 웨이퍼 이송 및 챔버 자동화 제어 (EtherCAT System)
+    url: /csharp/industrial-ethercat-wafer-automation-project/
+    highlight: C# • WinForms • EtherCAT • SEMI E10
+    desc: 반도체 클러스터 툴 환경의 웨이퍼 반송 자동화 제어, SEMI E10 표준 설비 상태 추적 및 WinForms 실시간 Mimic 모니터링 시스템
+
 portfolio_entries:
   - title: Python & AI Software Programming
     url: /python-hub/

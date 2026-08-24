@@ -47,6 +47,13 @@ permalink: /about/
   - 엑셀 기반 납품명세서 일괄 처리 자동화로 수작업 입력 공수 90% 이상 단감
   - 품목별 안전 재고 기준치 미달 시 시각적 경고 알림 및 자동 발주 데이터 추출
 
+### 🤖 [반도체 웨이퍼 이송 및 챔버 자동화 제어 (EtherCAT System)](/csharp/industrial-ethercat-wafer-automation-project/)
+- **개요**: 반도체 클러스터 툴 환경에서 웨이퍼 반송 자동화, SEMI E10 설비 상태 추적 및 실시간 모니터링 제어 소프트웨어
+- **핵심 기술**: `C#`, `.NET Framework`, `WinForms`, `Multi-threading`, `SEMI E10`
+- **주요 성과**:
+  - 웨이퍼/챔버/로봇 매니저 분리 아키텍처 및 자동 반송 시퀀스 엔진 구축
+  - SEMI E10 표준 6대 상태 머신 추적 및 WinForms Mimic Panel 실시간 대시보드 구현
+
 ### 📚 [Python & AI Software Study Hub](/python-hub/)
 - **개요**: 파이썬 기초부터 오픈 API 활용, 머신러닝 지도/비지도 학습 모델링 및 LangChain 통합 아카이브
 - **핵심 기술**: `Python`, `Scikit-learn`, `LangChain`, `API Integration`

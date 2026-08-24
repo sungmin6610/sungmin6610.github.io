@@ -26,13 +26,20 @@ portfolio_entries:
     url: /c-hub/
     desc: C 언어를 이용한 시스템 프로그래밍 기초, 메모리 관리 및 알고리즘 실습 기록
 
-  - title: Game Development
-    url: /game-hub/
-    desc: HTML5 Canvas 기반 인터랙티브 웹 게임(벽돌깨기, 스네이크) 및 물리/충돌 알고리즘 구현
-
   - title: Semiconductor Equipment Data Management
     url: /semiconductor-hub/
     desc: 반도체 장비 데이터 분석 및 SQL 기반 공정 데이터 관리 기법 공부
+
+game_entries:
+  - title: Brick Breaker (벽돌깨기 게임)
+    url: /game/brick-breaker/
+    highlight: HTML5 Canvas • JS • Physics
+    desc: 패들 타격 위치 기반 반사각 물리 연산, 멀티볼/레이저 파워업 아이템 및 파티클 FX를 탑재한 아케이드 벽돌깨기 게임
+
+  - title: Snake Game (스네이크 게임)
+    url: /game/snake-game/
+    highlight: 2D Grid • Web Audio • Mobile D-Pad
+    desc: 20x20 그리드 렌더링, 가중치 아이템 스폰 확률(일반/황금 사과, 물약) 및 모바일 가상 D-Pad를 지원하는 2D 스네이크 게임
 
 footer_entries:
   - title: github

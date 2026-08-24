@@ -58,6 +58,10 @@ permalink: /about/
 - **개요**: 파이썬 기초부터 오픈 API 활용, 머신러닝 지도/비지도 학습 모델링 및 LangChain 통합 아카이브
 - **핵심 기술**: `Python`, `Scikit-learn`, `LangChain`, `API Integration`
 
+### 🎮 [Game Development Study Hub](/game-hub/)
+- **개요**: HTML5 Canvas & JavaScript 기반 2D 벽돌깨기/스네이크 아케이드 게임 및 물리 충돌 엔진 개발
+- **핵심 기술**: `JavaScript`, `HTML5 Canvas`, `Web Audio API`, `Game Physics`
+
 ---
 
 ## 🔗 Links & Contact

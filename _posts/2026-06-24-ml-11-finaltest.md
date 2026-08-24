@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "머신러닝: 11. finaltest"
+title: "[ML] 머신러닝 종합 실습 및 모델 성능 평가 요약"
 date: 2026-06-24
 permalink: /ml/11-finaltest/
 ---

@@ -1,36 +1,42 @@
 navbar_entries:
   - title: about
-    url: about
+    url: /about/
 
   - title: blog
-    url: blog
+    url: /blog/
 
   - title: website
     url: /homepage/
 
 project_entries:
-  - title: Python & AI software programing
+  - title: STMS2 (반도체 부품 재고관리 시스템)
+    url: /STMS2/
+    highlight: Python • Tkinter • Pandas • Automation
+    desc: 반도체 장비 부품 납품명세서 자동 파싱, 실시간 안전 재고 관리 및 매출/재고 통계 분석을 제공하는 데스크톱 프로그램
+
+portfolio_entries:
+  - title: Python & AI Software Programming
     url: /python-hub/
-    desc: 파이썬 기초부터 API 활용, 게임 제작까지의 모든 학습 과정
+    desc: 파이썬 기초 문법, REST API 연동, 머신러닝 모델링 및 LangChain 실습 기록
 
-  - title: C# Programing
-    url: csharp-study-hub
-    desc: C# 언어 기초 및 .NET 프레임워크 학습 기록
+  - title: C# Programming
+    url: /csharp-hub/
+    desc: C# 언어 기초 및 .NET 프레임워크 기반 윈도우 프로그래밍 학습 기록
 
-  - title: C Programing
-    url: overview-post
-    desc: C 언어를 이용한 시스템 프로그래밍 기초 및 실습 기록
+  - title: C Programming
+    url: /c-hub/
+    desc: C 언어를 이용한 시스템 프로그래밍 기초, 메모리 관리 및 알고리즘 실습 기록
 
   - title: Semiconductor Equipment Data Management
-    url: overview-post
-    desc: 반도체 장비 데이터 분석 및 SQL 관리 기법 공부
+    url: /semiconductor-hub/
+    desc: 반도체 장비 데이터 분석 및 SQL 기반 공정 데이터 관리 기법 공부
 
 footer_entries:
   - title: github
     url: https://github.com/sungmin6610
 
   - title: email
-    url: seungmin6610@naver.com
+    url: mailto:seungmin6610@naver.com
 
 
 misc_entries:

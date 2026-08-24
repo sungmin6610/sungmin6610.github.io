@@ -1,46 +1,60 @@
 ---
 layout: post
-title: About Moonwalk
+title: About Me
+permalink: /about/
 ---
 
-Moonwalk is a fast, minimal Jekyll theme built for people who want their writing to look great without fighting their tools.
+# 👋 안녕하세요, 송성민(Sungmin Song)입니다.
 
-## Why Moonwalk?
+> **Software & Semiconductor Equipment Data Management**  
+> 데이터 기반 문제 해결과 소프트웨어 자동화로 공정 효율을 극대화하는 개발자/엔지니어입니다.
 
-Most Jekyll themes fall into two camps - either so bare-bones that you spend hours styling, or so bloated with features that your Lighthouse score tanks before you write a single post.
+---
 
-Moonwalk sits in between. You get a polished reading experience, real dark mode, and a 100/100 Lighthouse score out of the box. No JavaScript frameworks. No build tools. No npm.
+## 🎯 Profile & Introduction
 
-## Features
+반도체 장비 제조 및 공정 데이터 분석, 그리고 이를 효율적으로 관리/자동화하는 소프트웨어 개발에 집중하고 있습니다.
+다양한 형태의 센서 및 로그 데이터를 체계화하고, 데스크톱 및 웹 애플리케이션을 통해 실무 프로세스를 개선하는 솔루션을 구축합니다.
 
-Everything is opt-in via `_config.yml` - turn on only what you need:
+---
 
-- **Light and dark mode** with system preference detection and a manual toggle
-- **Reading progress bar** so readers know how far along they are
-- **Back-to-top button** for long posts
-- **Table of contents** via `toc: true` in your post's front matter
-- **Code copy button** on every code block
-- **Previous/next post links** at the bottom of each post
-- **GitHub Markdown Alerts** for callouts (NOTE, TIP, WARNING, etc.)
-- **Card layout** for portfolios and project showcases
-- **Tag archive** with clickable, filterable tags
+## 🛠️ Core Competencies & Tech Stack
 
-## Getting started
+### 1. Programming Languages
+- **Python**: 데이터 전처리 및 분석(Pandas, NumPy), 머신러닝 모델링(Scikit-learn), GUI 개발(Tkinter), 백엔드(Flask)
+- **C#**: .NET 환경 데스크톱 애플리케이션 및 윈도우 프로그래밍
+- **C**: 시스템 프로그래밍 기초, 메모리 관리 및 저수준 알고리즘
+- **SQL**: 관계형 데이터베이스(MySQL, PostgreSQL) 테이블 설계 및 쿼리 최적화
 
-1. [Fork this repo](https://github.com/abhinavs/moonwalk/fork) or click "Use this template"
-2. Edit `_config.yml` with your name, title, and preferences
-3. Push - GitHub Pages deploys it automatically
+### 2. Frameworks & Libraries
+- **Data & ML**: `Pandas`, `NumPy`, `Scikit-learn`, `Matplotlib`, `Seaborn`
+- **AI & LLM**: `LangChain`, `OpenAI API`
+- **UI / Application**: `Tkinter`, `Flask`, `Jekyll`
 
-For local development, run `bin/bootstrap` to install dependencies, then `bin/start` to preview at `http://127.0.0.1:4000`.
+### 3. Tools & Environments
+- **Version Control & Collaboration**: `Git`, `GitHub`, `GitHub Pages`
+- **Development Tools**: `VS Code`, `Jupyter Notebook`, `Google Colab`
+- **Office / Data**: `Excel (VBA & Data Automation)`
 
-## Design principles
+---
 
-- **Writing first.** Typography, spacing, and contrast are tuned for long-form reading.
-- **No lock-in.** Standard Jekyll. No plugins you can't replace, no proprietary services required.
-- **Performance is a feature.** Every CSS rule earns its place. The entire theme compiles to a few kilobytes.
+## 🚀 Key Projects
 
-## Credits
+### 📦 [STMS2 - 반도체 부품 재고관리 시스템](/STMS2/)
+- **개요**: 반도체 장비 부품 납품명세서 자동 파싱, 실시간 안전 재고 관리 및 매출/재고 통계 대시보드를 제공하는 데스크톱 프로그램
+- **핵심 기술**: `Python`, `Tkinter`, `Pandas`, `OpenPyXL`, `PyInstaller`
+- **주요 성과**:
+  - 엑셀 기반 납품명세서 일괄 처리 자동화로 수작업 입력 공수 90% 이상 단감
+  - 품목별 안전 재고 기준치 미달 시 시각적 경고 알림 및 자동 발주 데이터 추출
 
-Moonwalk started as a fork of [no style, please!](https://github.com/riggraz/no-style-please) by [Riccardo Graziosi](https://riggraz.dev/). It has since grown into its own thing, but the spirit of simplicity remains.
+### 📚 [Python & AI Software Study Hub](/python-hub/)
+- **개요**: 파이썬 기초부터 오픈 API 활용, 머신러닝 지도/비지도 학습 모델링 및 LangChain 통합 아카이브
+- **핵심 기술**: `Python`, `Scikit-learn`, `LangChain`, `API Integration`
 
-Built and maintained by [Abhinav Saxena](https://www.abhinav.co).
+---
+
+## 🔗 Links & Contact
+
+- **GitHub**: [github.com/sungmin6610](https://github.com/sungmin6610)
+- **Email**: [seungmin6610@naver.com](mailto:seungmin6610@naver.com)
+- **Website**: [Personal Portfolio Homepage](/homepage/)

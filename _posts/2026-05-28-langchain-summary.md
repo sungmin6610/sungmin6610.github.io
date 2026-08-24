@@ -2,7 +2,7 @@
 layout: post
 title: "LangChain 핵심 정리"
 date: 2026-05-28
-category: Python Programing Study
+category: Python Programming Study
 ---
 
 # LangChain 핵심 정리

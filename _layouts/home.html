@@ -21,6 +21,14 @@ layout: default
   {% include card_list.html collection=site.data.home.project_entries %}
 {% endif %}
 
+{% if site.theme_config.show_portfolio == true %}
+  <h2>{{ site.theme_config.home.title_portfolio }}</h2>
+  {% include card_list.html collection=site.data.home.portfolio_entries %}
+{% elsif site.theme_config.show_old_projects == true %}
+  <h2>{{ site.theme_config.home.title_old_projects }}</h2>
+  {% include card_list.html collection=site.data.home.old_project_entries %}
+{% endif %}
+
 {% if site.theme_config.show_misc_list == true %}
   <h2>{{ site.theme_config.home.title_misc_list }}</h2>
   {% include vertical_list.html collection=site.data.home.misc_entries %}
@@ -30,12 +38,6 @@ layout: default
   <h2>{{ site.theme_config.home.title_blog }}</h2>
   {% include post_list.html %}
 {% endif %}
-
-{% if site.theme_config.show_old_projects == true %}
-  <h2>{{ site.theme_config.home.title_old_projects }}</h2>
-  {% include card_list.html collection=site.data.home.old_project_entries %}
-{% endif %}
-
 
 {% if site.theme_config.show_footer == true %}
   <footer>

@@ -54,6 +54,13 @@ permalink: /about/
   - 웨이퍼/챔버/로봇 매니저 분리 아키텍처 및 자동 반송 시퀀스 엔진 구축
   - SEMI E10 표준 6대 상태 머신 추적 및 WinForms Mimic Panel 실시간 대시보드 구현
 
+### ⚡ [Centris Sym3 Etch 식각 장비 시뮬레이터 & HMI 대시보드](/projects/centris-sym3-etch/)
+- **개요**: AMAT Centris Sym3 식각 챔버의 100Hz 물리 연산 시뮬레이션, 4스텝 레시피 시퀀스, EPD 종점 검출 및 실시간 HMI 대시보드
+- **핵심 기술**: `JavaScript`, `HTML5 Canvas & SVG`, `Chart.js`, `Physics Modeling`, `CSS3`
+- **주요 성과**:
+  - 7대 사전 엔지니어링 설계 문서 체계(기획/입출력/시나리오/UI/기능/로그/물리모델) 수립 및 구현
+  - 플라즈마 식각 속도, 균일도, EPD OES 감지 수식 엔진 및 SVG 챔버 미믹 실시간 모니터링 구축
+
 ### 📚 [Python & AI Software Study Hub](/python-hub/)
 - **개요**: 파이썬 기초부터 오픈 API 활용, 머신러닝 지도/비지도 학습 모델링 및 LangChain 통합 아카이브
 - **핵심 기술**: `Python`, `Scikit-learn`, `LangChain`, `API Integration`

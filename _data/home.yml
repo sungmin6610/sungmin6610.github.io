@@ -13,6 +13,11 @@ project_entries:
     highlight: C# • WinForms • EtherCAT • SEMI E10
     desc: 반도체 클러스터 툴 환경의 웨이퍼 반송 자동화 제어, SEMI E10 표준 설비 상태 추적 및 WinForms 실시간 Mimic 모니터링 시스템
 
+  - title: Centris Sym3 Etch 식각 장비 시뮬레이터 & HMI
+    url: /projects/centris-sym3-etch/
+    highlight: JavaScript • SVG Mimic • Chart.js • Physics Engine
+    desc: AMAT Centris Sym3 식각 챔버의 100Hz 물리 연산 시뮬레이션, 4스텝 레시피 시퀀스, EPD 종점 검출 및 실시간 HMI 대시보드
+
 portfolio_entries:
   - title: Python & AI Software Programming
     url: /python-hub/

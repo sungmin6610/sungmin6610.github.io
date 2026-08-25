@@ -1,3 +1,13 @@
-{% comment %}
-  Placeholder to allow defining custom head. You can put favicons and other custom header fields here
-{% endcomment %}
+<!-- MathJax for rendering LaTeX mathematical formulas -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>

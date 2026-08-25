@@ -42,4 +42,3 @@ permalink: /about/
 
 - **GitHub**: [github.com/sungmin6610](https://github.com/sungmin6610)
 - **Email**: [seungmin6610@naver.com](mailto:seungmin6610@naver.com)
-- **Website**: [Personal Portfolio Homepage](/homepage/)

@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: "[Project] Applied Materials Centris Sym3 Etch 장비 데이터 시뮬레이터 및 실시간 HMI 대시보드"
 date: 2026-05-11
@@ -77,6 +77,8 @@ permalink: /projects/centris-sym3-etch/
 # 3. 사전 설계 문서 체계 (7대 설계 명세서 요약)
 
 본 프로젝트는 기획 단계부터 7종의 엔지니어링 설계 문서를 완벽히 수립한 후 개발되었습니다.
+
+> 📄 **[📥 Centris Sym3 Etch 사전 설계 문서(PDF) 다운로드 및 열람](/assets/docs/Centris_Sym3_Etch_Design_Doc.pdf)**
 
 - **[문서 1] 장비 기획서**: Applied Materials Centris Sym3 장비 사양 정의 및 5대 핵심 기능(파라미터 제어, 공정 시퀀스, 실시간 트렌드 차트, 품질 판정, CSV 로깅) 확립
 - **[문서 2] 입출력 데이터 정의서**: 5대 입력 제어변수 및 5대 출력 품질지표 데이터 타입, 단위, UI 컨트롤(슬라이더/게이지/차트) 매핑

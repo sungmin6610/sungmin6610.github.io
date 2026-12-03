@@ -1,9 +1,11 @@
-﻿---
+---
 layout: post
 title: "[SQL] 반도체 장비 DB 스키마 설계 및 DDL/DML 데이터 조작과 정규화 리팩토링"
 date: 2026-05-10
 category: Semiconductor Data Management
 permalink: /semiconductor/sql-ddl-dml-schema/
+tags: [SQL, Semiconductor, Database, DDL/DML]
+toc: true
 ---
 
 # 1. 반도체 장비 데이터베이스(SemiconDB) 개요

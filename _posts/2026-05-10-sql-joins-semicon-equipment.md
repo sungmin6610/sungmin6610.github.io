@@ -1,9 +1,11 @@
-﻿---
+---
 layout: post
 title: "[SQL] INNER JOIN과 LEFT OUTER JOIN을 활용한 반도체 장비-엔지니어-로그 관계형 데이터 분석"
 date: 2026-05-10
 category: Semiconductor Data Management
 permalink: /semiconductor/sql-joins-equipment/
+tags: [SQL, Semiconductor, JOIN]
+toc: true
 ---
 
 # 1. 관계형 조인(Relational Join)의 필요성

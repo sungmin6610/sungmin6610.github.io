@@ -1,12 +1,14 @@
-﻿---
+---
 layout: post
 title: "[C# Project] 반도체 웨이퍼 이송 및 챔버 자동화 제어 소프트웨어(EtherCAT System)"
 date: 2026-05-08
 category: C# Programming Study
 permalink: /csharp/industrial-ethercat-wafer-automation-project/
+tags: [C#, WinForms, EtherCAT, SEMI E10, Semiconductor, Automation]
+toc: true
 ---
 
-# 1. 프로젝트 개요
+## 1. 프로젝트 개요
 
 - **프로젝트명**: Semiconductor Wafer Handling & Chamber EtherCAT Control System
 - **개발 환경**: `C#`, `.NET Framework`, `Windows Forms`, `Multi-threading`
@@ -14,7 +16,7 @@ permalink: /csharp/industrial-ethercat-wafer-automation-project/
 
 ---
 
-# 2. 시스템 아키텍처 (System Architecture)
+## 2. 시스템 아키텍처 (System Architecture)
 
 설비 제어의 안정성과 실시간성을 위해 기능별로 독립된 매니저 클래스로 모듈화하였습니다.
 
@@ -32,7 +34,7 @@ permalink: /csharp/industrial-ethercat-wafer-automation-project/
 
 ---
 
-# 3. 핵심 모듈별 소스 코드
+## 3. 핵심 모듈별 소스 코드
 
 ### 3.1 SEMI E10 표준 6대 설비 상태 추적기 (`E10StateTracker.cs`)
 반도체 표준 SEMI E10 가이드라인을 준수하여 6가지 상태(`Productive`, `Standby`, `Engineering`, `ScheduledDown`, `UnscheduledDown`, `NonScheduled`) 체류 시간을 밀리초 단위로 집계하고 실시간 가동률(Availability %)을 계산합니다. 싱글톤 패턴과 Thread-Safe 락(`lock`)을 적용했습니다.
@@ -471,7 +473,7 @@ namespace EtherCAT_Test.Sequence
 
 ---
 
-# 4. 프로젝트 성과 및 기술적 의의
+## 4. 프로젝트 성과 및 기술적 의의
 
 1. **산업용 표준 준수**: SEMI E10 설비 상태 모델을 도입하여 가동률, MTBF/MTTR 산출 기반 마련
 2. **파이프라이닝 스케줄링**: 복수 챔버 동시 가공 및 비동기 반송을 통한 유휴 시간 최소화

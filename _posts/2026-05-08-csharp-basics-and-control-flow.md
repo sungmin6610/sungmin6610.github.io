@@ -1,9 +1,11 @@
-﻿---
+---
 layout: post
 title: "[C#] 기초 문법, 자료형 변환 및 제어 흐름(조건문/반복문) 정리"
 date: 2026-05-08
 category: C# Programming Study
 permalink: /csharp/basics-and-control-flow/
+tags: [C#, Basics]
+toc: true
 ---
 
 # 1. C# 기초 문법 및 프로그램 구조

@@ -1,9 +1,11 @@
-﻿---
+---
 layout: post
 title: "[C#] 객체 지향 프로그래밍(OOP) 기초: 클래스, 메서드, 생성자 및 접근제한자"
 date: 2026-05-08
 category: C# Programming Study
 permalink: /csharp/oop-classes-methods/
+tags: [C#, OOP]
+toc: true
 ---
 
 # 1. 객체 지향 프로그래밍(OOP) 핵심 개념

@@ -1,9 +1,11 @@
-﻿---
+---
 layout: post
 title: "[C#] OOP 심화: 값 복사와 참조 복사, 재귀/메모화, 상속과 다형성(Polymorphism)"
 date: 2026-05-08
 category: C# Programming Study
 permalink: /csharp/advanced-oop-inheritance/
+tags: [C#, OOP, Inheritance]
+toc: true
 ---
 
 # 1. 값 복사(Value Type) vs 참조 복사(Reference Type)

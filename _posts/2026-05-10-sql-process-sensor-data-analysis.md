@@ -1,9 +1,11 @@
-﻿---
+---
 layout: post
 title: "[SQL] 반도체 제조 공정 센서(Sensor) 시계열 데이터 모델링 및 이상 탐지(FDC) 분석"
 date: 2026-05-10
 category: Semiconductor Data Management
 permalink: /semiconductor/sql-process-sensor-data/
+tags: [SQL, Semiconductor, FDC, Sensor Data]
+toc: true
 ---
 
 # 1. 반도체 공정 센서 데이터(Process Sensor DB) 개요

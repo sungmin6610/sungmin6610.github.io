@@ -4,25 +4,25 @@ title: "[Project] Applied Materials Centris Sym3 Etch 장비 데이터 시뮬레
 date: 2026-05-11
 category: Semiconductor Data Management
 permalink: /projects/centris-sym3-etch/
+tags: [Semiconductor, Etch, HMI, JavaScript, Chart.js, SVG, Simulation]
+toc: true
 ---
-
-# ⚡ Applied Materials Centris® Sym3® Etch Chamber Simulator
 
 > **반도체 첨단 공정(FinFET / GAA / 3D NAND) 고종횡비 식각 장비 데이터 시뮬레이터 & HMI 대시보드**  
 > **개발자**: 반도체 장비소프트웨어과 하이테크 송성민  
 > **기술 스택**: `JavaScript (ES6+)`, `HTML5 Canvas & SVG`, `Chart.js`, `CSS3 (Industrial Cyberpunk HMI)`, `Web Audio API`
 
-🕹️ **[👉 Centris Sym3 Etch 실시간 시뮬레이터 브라우저에서 바로 실행하기](/Centris_Sym3_Etch/)**
+🕹️ **[👉 Centris Sym3 Etch 실시간 시뮬레이터 브라우저에서 바로 실행하기](/Centris_Sym3_Etch/)** · 💻 **[GitHub 소스코드 보기](https://github.com/sungmin6610/sungmin6610.github.io/tree/master/Centris_Sym3_Etch)**
 
 ---
 
-# 📸 HMI 실시간 대시보드 화면
+## 📸 HMI 실시간 대시보드 화면
 
 ![Centris Sym3 Etch Simulator HMI Dashboard](/assets/images/projects/centris_sym3_etch_ui.png)
 
 ---
 
-# 1. 프로젝트 기획 및 개발 배경
+## 1. 프로젝트 기획 및 개발 배경
 
 - **대상 장비**: Applied Materials Centris® Sym3® Etch (Conductor / Silicon Etch Chamber)
 - **공정 역할**: FinFET, GAA(Gate-All-Around), 3D NAND Channel Hole 등 나노미터급 고종횡비(High Aspect Ratio, HAR) 구조 형성을 위한 유도결합 플라즈마(ICP) 이방성 식각 공정
@@ -32,7 +32,7 @@ permalink: /projects/centris-sym3-etch/
 
 ---
 
-# 2. 핵심 공정 변수 (Key Process Parameters) 상세 분석
+## 2. 핵심 공정 변수 (Key Process Parameters) 상세 분석
 
 반도체 건식 식각(Dry Etch) 공정의 품질과 수율을 결정짓는 핵심 제어 변수(Input)와 공정 결과 지표(Output)의 물리적 상관관계를 정의했습니다.
 
@@ -74,7 +74,7 @@ permalink: /projects/centris-sym3-etch/
 
 ---
 
-# 3. 사전 설계 문서 체계 (7대 설계 명세서 요약)
+## 3. 사전 설계 문서 체계 (7대 설계 명세서 요약)
 
 본 프로젝트는 기획 단계부터 7종의 엔지니어링 설계 문서를 완벽히 수립한 후 개발되었습니다.
 
@@ -90,7 +90,7 @@ permalink: /projects/centris-sym3-etch/
 
 ---
 
-# 4. 물리 연산 엔진 수식 (Physics Engine Formula)
+## 4. 물리 연산 엔진 수식 (Physics Engine Formula)
 
 $$100\text{Hz}$$ 주기로 구동되는 시뮬레이터 내부 물리 계산 수식:
 
@@ -109,7 +109,7 @@ $$100\text{Hz}$$ 주기로 구동되는 시뮬레이터 내부 물리 계산 수
 
 ---
 
-# 5. 4단계 공정 레시피 시퀀스 (Recipe Sequence)
+## 5. 4단계 공정 레시피 시퀀스 (Recipe Sequence)
 
 ```javascript
 let RECIPE_STEPS = [
@@ -127,7 +127,7 @@ let RECIPE_STEPS = [
 
 ---
 
-# 6. 프로젝트 성과 및 기술적 의의
+## 6. 프로젝트 성과 및 기술적 의의
 
 1. **체계적인 사전 엔지니어링 설계**: 7종의 설계 문서를 수립하여 기획부터 물리 엔진, HMI UI까지 빈틈없는 개발 프로세스 확립
 2. **$100\text{Hz}$ 초정밀 실시간 시뮬레이션**: $10,000$ 포인트 대용량 시계열 데이터를 렌더링하고 `equipment_log.csv`로 다운로드 가능

@@ -1,8 +1,9 @@
-﻿---
+---
 layout: post
 title: "Semiconductor Equipment Data Management: 전체 기록"
 date: 2026-05-08
 permalink: /semiconductor-hub/
+tags: [Semiconductor, SQL, Study Hub]
 ---
 
 ## 🏭 반도체 장비 데이터 관리 및 SQL 분석 로드맵

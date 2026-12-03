@@ -3,6 +3,7 @@ layout: post
 title: "Python Programming Study: 전체 기록"
 date: 2026-05-07
 permalink: /python-hub/
+tags: [Python, Study Hub]
 ---
 
 ## 🐍 파이썬 학습 로드맵

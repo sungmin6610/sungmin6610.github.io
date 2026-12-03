@@ -1,9 +1,13 @@
-﻿---
+---
 layout: post
 title: "C Programming Study: 전체 기록"
 date: 2026-05-08
 permalink: /c-hub/
+tags: [C, System Programming, Study Hub]
 ---
+
+> [!NOTE]
+> C 언어 실습 코드와 세부 정리 포스트는 순차적으로 업로드 예정입니다. 현재는 학습 로드맵 목차를 먼저 공개하고 있습니다.
 
 ## ⚙️ C 프로그래밍 학습 로드맵
 이 페이지는 C 언어를 이용한 시스템 프로그래밍 기초, 메모리 제어 및 자료구조 실습 과정을 정리한 허브 페이지입니다.

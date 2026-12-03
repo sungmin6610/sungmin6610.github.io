@@ -1,9 +1,11 @@
-﻿---
+---
 layout: post
 title: "[C# Project] 객체 지향 설계를 적용한 매장 및 재고 관리 시스템(LM Stock System)"
 date: 2026-05-08
 category: C# Programming Study
 permalink: /csharp/stock-management-system-project/
+tags: [C#, OOP, Project]
+toc: true
 ---
 
 # 1. 프로젝트 개요

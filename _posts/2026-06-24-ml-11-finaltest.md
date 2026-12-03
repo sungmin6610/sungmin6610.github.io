@@ -1,103 +1,92 @@
 ---
 layout: post
-title: "[ML] 머신러닝 종합 실습 및 모델 성능 평가 요약"
+title: "[ML] 머신러닝 분류 모델 학습·검증 및 실시간 추론 파이프라인 템플릿"
 date: 2026-06-24
+category: Python Programming Study
 permalink: /ml/11-finaltest/
+tags: [Python, Machine Learning, Scikit-learn, RandomForest, Pipeline]
+toc: true
 ---
 
+불균형 데이터셋 환경에서 **Feature 선정 → 표준화 스케일링 → Stratified 분할 → RandomForest 학습 및 평가 → 모델/스케일러 직렬화(`joblib`) → 실시간 추론 함수**까지 일관된 흐름으로 재사용할 수 있도록 구성한 분류 모델 파이프라인 템플릿입니다.
+
+## 1. 파이프라인 구성 단계
+
+1. **데이터 로드 및 핵심 Feature 선정**: 전체 컬럼 중 예측력이 높은 핵심 Feature를 선택하고 타깃 레이블을 분리합니다.
+2. **전처리 및 계층적 분할 (`Stratified Split`)**: `StandardScaler`로 피처 스케일을 정규화하고, 클래스 비율 불균형으로 인한 평가 왜곡을 줄이기 위해 `stratify=y` 옵션을 적용합니다.
+3. **불균형 대응 학습 및 검증**: `RandomForestClassifier(class_weight='balanced')`로 소수 클래스 재현율과 `macro avg F1-score`를 개선하고, `classification_report`로 검증 성능을 확인합니다.
+4. **아티팩트 저장 및 추론 함수화**: 학습된 모델(`best_model.pkl`)과 스케일러(`scaler.pkl`)를 함께 저장하여, 추론 시 학습 때와 동일한 변환 기준(`scaler.transform`, 절대 `fit_transform` 재호출 금지)을 보장합니다.
+
+## 2. 학습·검증 및 추론 코드 템플릿
+
 ```python
-import pandas as pd
+import joblib
 import numpy as np
-import joblib  # 모델 저장 및 로드용
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-from sklearn.ensemble import RandomForestClassifier  # 기본 성능이 우수한 모델 추천
-from sklearn.metrics import classification_report
 
 # =================================================================
-# [1단계] 데이터 로드 및 5개 Feature 선택/조합
+# [1단계] 데이터 로드 및 핵심 Feature 선택
 # =================================================================
-# 1. 데이터 불러오기
-train_df = pd.read_csv('train.csv')
+train_df = pd.read_csv("./data/train.csv")
 
-# 2. 10개 중 5개 Feature 선정 (★시험 데이터 컬럼명에 맞게 반드시 수정!)
-# TIP: 새로운 컬럼을 조합(예: feature_1 + feature_2)하더라도 최종적으로 5개만 남기면 됩니다.
-selected_features = ['feature_1', 'feature_2', 'feature_3', 'feature_4', 'feature_5']
-target_column = 'target'  # 예측해야 하는 정답(Label) 컬럼명
+# 도메인/EDA 결과에 따라 실제 컬럼명으로 교체하여 사용
+selected_features = ["feature_1", "feature_2", "feature_3", "feature_4", "feature_5"]
+target_column = "target"
 
 X = train_df[selected_features]
 y = train_df[target_column]
 
-# (옵션) 데이터 전처리 - 스케일링 (안정적인 모델 학습을 위해 권장)
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(X)
-
-# 💡 macro avg f1-score를 높이기 위해 클래스 비율을 맞춰 분할(stratify)
+# 학습/검증 분할을 먼저 수행하여 데이터 누수(Data Leakage) 방지
 X_train, X_val, y_train, y_val = train_test_split(
-    X_scaled, y, test_size=0.2, random_state=42, stratify=y
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
+# Train 세트 기준으로만 fit 수행 후 Validation에 transform 적용
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_val_scaled = scaler.transform(X_val)
 
 # =================================================================
-# [2단계 & 3단계] 5개 Feature로 모델 학습 및 최적 모델 저장
+# [2단계] 모델 학습, 검증 및 아티팩트 저장
 # =================================================================
-print("정적 모델 학습 및 검증 시작...")
+model = RandomForestClassifier(
+    n_estimators=100,
+    max_depth=10,
+    class_weight="balanced",
+    random_state=42,
+)
+model.fit(X_train_scaled, y_train)
 
-# macro avg f1을 높이기 위해 class_weight='balanced' 옵션 추가
-model = RandomForestClassifier(n_estimators=100, max_depth=10, class_weight='balanced', random_state=42)
-model.fit(X_train, y_train)
+val_preds = model.predict(X_val_scaled)
+print("[Validation Classification Report]")
+print(classification_report(y_val, val_preds))
 
-# 내부 검증 점수 확인 (macro avg f1-score 확인용)
-val_preds = model.predict(X_val)
-print("\n[내부 검증 결과 - macro avg 점수를 확인하세요]")
-print(classification_report(y_val, val_preds)) 
-
-# 최적 모델과 전처리 스케일러를 파일로 따로 저장 (4번 조건을 위한 준비)
-joblib.dump(model, 'best_model.pkl')
-joblib.dump(scaler, 'scaler.pkl')
-print("📌 최적 모델 및 스케일러 저장 완료!\n")
+joblib.dump(model, "best_model.pkl")
+joblib.dump(scaler, "scaler.pkl")
 
 
 # =================================================================
-# [4단계] 실시간 테스트 데이터 실행을 위한 환경 미리 구축 (★매우 중요★)
+# [3단계] 신규 테스트 데이터 실시간 추론 함수
 # =================================================================
-# 5번 단계에서 테스트 데이터를 받자마자 즉시 구동할 수 있도록 함수 형태로 구축합니다.
-def run_realtime_inference(test_data_path):
-    """
-    실시간으로 받은 테스트 데이터를 로드하여 예측값(Prediction)을 반환하는 함수
-    """
-    try:
-        # 1. 저장된 모델 및 스케일러 불러오기
-        loaded_scaler = joblib.load('scaler.pkl')
-        loaded_model = joblib.load('best_model.pkl')
-        
-        # 2. 테스트 데이터 로드
-        test_df = pd.read_csv(test_data_path)
-        
-        # 3. 학습 때와 똑같은 5개 Feature 추출
-        X_test = test_df[selected_features]
-        
-        # 4. 학습할 때 사용한 스케일러 기준으로 변환 (fit_transform이 아닌 transform 필수)
-        X_test_scaled = loaded_scaler.transform(X_test)
-        
-        # 5. 예측 수행
-        predictions = loaded_model.predict(X_test_scaled)
-        
-        print(f"🎯 {test_data_path} 예측 성공! 데이터 수: {len(predictions)}개")
-        return predictions
+def run_realtime_inference(test_data_path: str):
+    """저장된 스케일러와 모델을 로드해 신규 테스트 데이터의 예측값을 반환합니다."""
+    loaded_scaler = joblib.load("scaler.pkl")
+    loaded_model = joblib.load("best_model.pkl")
 
-    except Exception as e:
-        print(f"❌ 환경 구동 중 에러 발생 (조건/컬럼명 확인 필요): {e}")
-        return None
+    test_df = pd.read_csv(test_data_path)
+    X_test = test_df[selected_features]
+    X_test_scaled = loaded_scaler.transform(X_test)
 
-print("🚀 1~4번 준비 완료! 테스트 데이터를 받으면 아래 5번 코드를 실행하세요.")
+    predictions = loaded_model.predict(X_test_scaled)
+    print(f"예측 완료 ({test_data_path}): 총 {len(predictions)}건")
+    return predictions
 ```
 
+## 3. 실무 적용 시 핵심 체크포인트
 
-```python
-# =================================================================
-# [5단계] 실시간 테스트 데이터 수령 시 구동 (주석 해제 후 즉시 실행)
-# =================================================================
-# test_predictions = run_realtime_inference('test.csv') # 제공받은 테스트 파일명으로 입력
-# print(test_predictions)
-```
+- **데이터 누수(Data Leakage) 방지**: 전체 데이터에 `fit_transform()`을 먼저 적용하면 검증 세트의 평균/표준편차 정보가 학습에 섞이므로, 반드시 `train_test_split` 이후 학습 세트(`X_train`)에서만 `fit`을 수행해야 합니다.
+- **스케일러 동기화**: 추론 환경에서도 학습 당시 저장한 `scaler.pkl`의 `transform()`만 호출해야 피처 분포 일관성이 유지됩니다.

@@ -1,20 +1,22 @@
-﻿---
+---
 layout: post
 title: "[Game] 2D 스네이크(Snake) 게임 개발: 그리드 렌더링, 아이템 확률 및 반응형 컨트롤"
 date: 2026-05-09
 category: Game Development Study
 permalink: /game/snake-game/
+tags: [JavaScript, HTML5 Canvas, Game Dev, Web Audio API]
+toc: true
 ---
-
-# 🐍 Snake Game (지렁이 게임)
 
 HTML5 Canvas 기반으로 부드러운 그리드 렌더링, 3가지 특수 아이템 스폰 확률 시스템, 반응형 모바일 터치 패드 및 Web Audio API 사운드를 구현한 클래식 스네이크 게임입니다.
 
-> 🕹️ **[👉 브라우저에서 직접 플레이하기](/games/snake-game/)**
+> 🕹️ **[👉 브라우저에서 직접 플레이하기](/games/snake-game/)** · 💻 **[GitHub 소스코드 보기](https://github.com/sungmin6610/sungmin6610.github.io/tree/master/games/snake-game)**
+
+![Snake Game 플레이 화면](/assets/images/projects/snake_game_ui.png)
 
 ---
 
-# 1. 게임 개요 및 핵심 기능
+## 1. 게임 개요 및 핵심 기능
 
 - **기술 스택**: `HTML5 Canvas`, `JavaScript (ES6+)`, `CSS3`
 - **조작 방식**: 키보드 방향키(`↑`, `↓`, `←`, `→`), `W`, `A`, `S`, `D` / 모바일 가상 D-Pad 터치 버튼
@@ -29,7 +31,7 @@ HTML5 Canvas 기반으로 부드러운 그리드 렌더링, 3가지 특수 아�
 
 ---
 
-# 2. 그리드 좌표계 및 꼬리 추적 알고리즘
+## 2. 그리드 좌표계 및 꼬리 추적 알고리즘
 
 뱀의 머리가 이동할 때마다 새로운 좌표를 `trail` 배열에 `push`하고, 현재 목표 길이(`tail`)를 초과하는 오래된 꼬리 좌표를 `shift`하여 부드러운 이동을 구현합니다.
 
@@ -61,7 +63,7 @@ for (let i = 0; i < trail.length - 1; i++) {
 
 ---
 
-# 3. 가중치 기반 아이템 스폰 시스템
+## 3. 가중치 기반 아이템 스폰 시스템
 
 아이템 생성 시 0~1 사이의 난수를 추출하여 정의된 확률에 따라 아이템의 종류와 색상을 동적으로 결정합니다.
 
@@ -93,7 +95,7 @@ function spawnFood() {
 
 ---
 
-# 4. 아이템 획득 인터랙션
+## 4. 아이템 획득 인터랙션
 
 ```javascript
 // 머리가 음식 위치와 일치하는 경우

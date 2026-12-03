@@ -1,20 +1,22 @@
-﻿---
+---
 layout: post
 title: "[Game] Canvas 기반 벽돌깨기(Brick Breaker) 게임 개발 및 물리 충돌 로직 구현"
 date: 2026-05-09
 category: Game Development Study
 permalink: /game/brick-breaker/
+tags: [JavaScript, HTML5 Canvas, Game Dev, Web Audio API]
+toc: true
 ---
-
-# 🎮 Brick Breaker (벽돌깨기 게임)
 
 HTML5 Canvas와 순수 JavaScript(Vanilla JS)를 활용하여 물리 충돌, 다중 아이템, 파티클 이펙트 및 레이저 미사일 시스템을 탑재한 아케이드 벽돌깨기 게임입니다.
 
-> 🕹️ **[👉 브라우저에서 직접 플레이하기](/games/brick-breaker/)**
+> 🕹️ **[👉 브라우저에서 직접 플레이하기](/games/brick-breaker/)** · 💻 **[GitHub 소스코드 보기](https://github.com/sungmin6610/sungmin6610.github.io/tree/master/games/brick-breaker)**
+
+![Brick Breaker 게임 플레이 화면](/assets/images/projects/brick_breaker_ui.png)
 
 ---
 
-# 1. 게임 개요 및 핵심 기능
+## 1. 게임 개요 및 핵심 기능
 
 - **기술 스택**: `HTML5 Canvas`, `JavaScript (ES6+)`, `CSS3`
 - **조작 방식**: 키보드 좌/우 방향키(`←`, `→`) 또는 `A`, `D` / 스페이스바(`Space`)로 레이저 발사
@@ -28,7 +30,7 @@ HTML5 Canvas와 순수 JavaScript(Vanilla JS)를 활용하여 물리 충돌, 다
 
 ---
 
-# 2. 핵심 물리 충돌 및 반사각 알고리즘
+## 2. 핵심 물리 충돌 및 반사각 알고리즘
 
 ### 2.1 패들 타격 위치 기반 반사각 조절
 공이 패들의 중심에 맞으면 수직에 가깝게 튕겨 나가고, 가장자리에 맞을수록 예리한 각도로 튕겨 나가도록 구현하여 플레이어의 컨트롤 손맛을 극대화했습니다.
@@ -60,7 +62,7 @@ if (
 
 ---
 
-# 3. 벽돌 충돌 및 아이템 드롭 시스템
+## 3. 벽돌 충돌 및 아이템 드롭 시스템
 
 벽돌과의 충돌 시 4방향 충돌 면을 판별하여 입사각에 맞게 반사시키고, 확률적으로 파워업 아이템을 생성합니다.
 
@@ -88,7 +90,7 @@ if (brick.status === 1) {
 
 ---
 
-# 4. Web Audio API 신디사이저 사운드
+## 4. Web Audio API 신디사이저 사운드
 
 외부 mp3 파일 없이 브라우저 내장 오디오 오실레이터(Oscillator)로 레트로 8비트 사운드를 동적 합성합니다.
 

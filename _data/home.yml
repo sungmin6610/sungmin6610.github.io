@@ -2,11 +2,17 @@ navbar_entries:
   - title: About Me
     url: /about/
 
+  - title: Blog
+    url: /blog.html
+
+  - title: Tags
+    url: /tags
+
 project_entries:
-  - title: STMS2 (반도체 부품 재고관리 시스템)
-    url: /STMS2/
-    highlight: Python • Tkinter • Pandas • Automation
-    desc: 반도체 장비 부품 납품명세서 자동 파싱, 실시간 안전 재고 관리 및 매출/재고 통계 분석을 제공하는 데스크톱 프로그램
+  - title: STMS2 (반도체 부품 재고·매출 관리 시스템)
+    url: /projects/stms2/
+    highlight: Python • Flask • PyWebView • Pandas
+    desc: 반도체 장비 부품 납품명세서 자동 파싱, 안전재고 미달 경보 및 기간별 매출 KPI/트렌드 분석을 제공하는 데스크톱·웹 대시보드
 
   - title: 반도체 웨이퍼 이송 및 챔버 자동화 제어 (EtherCAT System)
     url: /csharp/industrial-ethercat-wafer-automation-project/
@@ -29,7 +35,7 @@ portfolio_entries:
 
   - title: C Programming
     url: /c-hub/
-    desc: C 언어를 이용한 시스템 프로그래밍 기초, 메모리 관리 및 알고리즘 실습 기록
+    desc: C 언어를 이용한 시스템 프로그래밍 기초, 메모리 관리 및 알고리즘 학습 로드맵
 
   - title: Semiconductor Equipment Data Management
     url: /semiconductor-hub/
@@ -46,6 +52,11 @@ game_entries:
     highlight: 2D Grid • Web Audio • Mobile D-Pad
     desc: 20x20 그리드 렌더링, 가중치 아이템 스폰 확률(일반/황금 사과, 물약) 및 모바일 가상 D-Pad를 지원하는 2D 스네이크 게임
 
+  - title: Game Development Study Hub
+    url: /game-hub/
+    highlight: Archive
+    desc: HTML5 Canvas 2D 아케이드 게임 및 Python Open API 게임 개발 학습 기록 통합 허브
+
 footer_entries:
   - title: github
     url: https://github.com/sungmin6610
@@ -53,40 +64,8 @@ footer_entries:
   - title: email
     url: mailto:seungmin6610@naver.com
 
+  - title: blog
+    url: /blog.html
 
-misc_entries:
-  - title: this is an example vertical list
-    url: false
-
-  - title: you can show or hide using a boolean flag in _config.yml
-    url: false
-
-  - title: and you can add data in _data/home.yml
-    url: false
-
-  - title: Blog posts
-    post_list: true
-    url: false
-
-  - title: moonwalk on the Internet
-    url: false
-    entries:
-      - title: on Github
-        url: https://github.com/abhinavs/moonwalk
-
-      - title: originally built for abhinav's homepage
-        url: https://www.abhinav.co
-
-      - title: this list is scalable and can be nested
-        url: false
-        entries:
-          - title: this is nested inside a nested list
-            url: false
-
-          - title: it is easy to use, see _data/home.yml to see how to configure it.
-            url: false
-
-old_project_entries:
-  - title: STMS2
-    url: /STMS2/
-    desc: 재고관리프로그램 (STMS2)
+  - title: tags
+    url: /tags

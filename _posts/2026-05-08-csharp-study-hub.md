@@ -3,6 +3,7 @@ layout: post
 title: "C# Programming Study: 전체 기록"
 date: 2026-05-08
 permalink: /csharp-hub/
+tags: [C#, Study Hub]
 ---
 
 ## 💻 C# 프로그래밍 학습 로드맵

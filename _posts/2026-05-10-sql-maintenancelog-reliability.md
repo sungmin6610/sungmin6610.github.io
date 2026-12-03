@@ -1,9 +1,11 @@
-﻿---
+---
 layout: post
 title: "[SQL] 설비 유지보수 로그(MaintenanceLog) 설계 및 예방보전/고장 이력 데이터 분석"
 date: 2026-05-10
 category: Semiconductor Data Management
 permalink: /semiconductor/sql-maintenancelog-reliability/
+tags: [SQL, Semiconductor, Maintenance, PM/BM]
+toc: true
 ---
 
 # 1. 반도체 설비 유지보수 데이터 관리의 중요성

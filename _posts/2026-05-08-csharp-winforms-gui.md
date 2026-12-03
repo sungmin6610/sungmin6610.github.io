@@ -1,9 +1,11 @@
-﻿---
+---
 layout: post
 title: "[C#] Windows Forms GUI 프로그래밍 및 이벤트 기반 아키텍처"
 date: 2026-05-08
 category: C# Programming Study
 permalink: /csharp/winforms-gui/
+tags: [C#, WinForms, GUI]
+toc: true
 ---
 
 # 1. Windows Forms (WinForms) 개요

@@ -1,8 +1,9 @@
-﻿---
+---
 layout: post
 title: "Game Development Study: 전체 기록"
 date: 2026-05-09
 permalink: /game-hub/
+tags: [Game Dev, JavaScript, Study Hub]
 ---
 
 ## 🕹️ 인터랙티브 게임 개발 로드맵
@@ -25,8 +26,8 @@ permalink: /game-hub/
 
 ### 2. Python 기반 게임 & API 연동
 * [Python 오픈 API를 활용한 끝말잇기 게임 만들기]({% post_url 2026-05-07-korean-word-game %})
-  - 국립국어원 표준국어대사전 Open API 연동 및 단어 유효성 실시간 검증
-  - 두음법칙 처리 및 콘솔 대화형 게임 루프 구현
+  - 국립국어원 우리말샘 Open API 연동 및 JSON 응답 파싱
+  - 환경변수 기반 인증키 관리 및 콘솔 끝말잇기 응답 구현
 
 ---
 

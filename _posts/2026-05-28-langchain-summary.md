@@ -3,9 +3,9 @@ layout: post
 title: "LangChain 핵심 정리"
 date: 2026-05-28
 category: Python Programming Study
+tags: [Python, LangChain, LLM, RAG]
+toc: true
 ---
-
-# LangChain 핵심 정리
 
 ## LangChain이란?
 
@@ -37,7 +37,7 @@ LangChain은 컴포넌트 기반으로 설계되어 필요한 모듈을 사슬(C
 * **파이프라인:** 
   `Document Loaders` (문서 로드) -> `Text Splitters` (텍스트 분할) -> `Text Embedding Models` (벡터화) -> `Vector Stores` (벡터 저장소 저장) -> `Retrievers` (관련 정보 검색)
 
-#### <font color="yellow">임베딩(Embedding)과 벡터화</font>
+#### 임베딩(Embedding)과 벡터화
 RAG 파이프라인에서 가장 중요한 핵심 기술은 텍스트를 **임베딩(Embedding)**하는 과정임.
 
 1. **의미론적 공간 매핑:** 컴퓨터는 텍스트를 그대로 이해하지 못하므로 숫자의 배열(Vector)로 바꿔야 함. 임베딩 모델은 단어나 문장의 **'실제 의미'**를 분석하여 고차원 공간의 좌표로 변환해줌.
@@ -63,7 +63,27 @@ RAG 파이프라인에서 가장 중요한 핵심 기술은 텍스트를 **임�
 ## LangChain의 활용 케이스
 
 * **RAG 기반 사내 문서 Q&A 챗봇:** PDF나 Notion 페이지를 기반으로 정확한 답변을 제공하는 AI 비서
-* **AI Agent 기반 데이터 분석가:** 웹 크롤링, SQL 정생성 및 실행을 스스로 판단하여 수행하는 자동화 에이전트
+* **AI Agent 기반 데이터 분석가:** 웹 크롤링, SQL 쿼리 생성 및 실행을 스스로 판단하여 수행하는 자동화 에이전트
 * **콘텐츠 자동 생성 파이프라인:** 트렌드 키워드 검색부터 초안 작성, 번역, 검수까지 한 번에 수행하는 체인 구축
 
 ---
+
+## LCEL(LangChain Expression Language) 기본 예제
+
+프롬프트, LLM 모델, 출력 파서를 파이프(`|`) 연산자로 연결해 간결한 체인을 구성할 수 있습니다.
+
+```python
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_openai import ChatOpenAI
+
+prompt = ChatPromptTemplate.from_template(
+    "반도체 공정 엔지니어 관점에서 {topic}의 핵심 개념을 3줄로 요약해줘."
+)
+model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+parser = StrOutputParser()
+
+chain = prompt | model | parser
+result = chain.invoke({"topic": "EPD(Endpoint Detection)"})
+print(result)
+```

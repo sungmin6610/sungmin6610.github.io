@@ -3,7 +3,7 @@ author: Sungmin Song
 url: "https://sungmin6610.github.io" # root address of the site
 baseurl: "" # set to "/moonwalk" if hosting under a project subpath
 description: > # description of the site (multiple lines allowed)
-  "Software & Semiconductor Equipment Data Management Log."
+  Software & Semiconductor Equipment Data Management Log.
 
 permalink: /:slug
 
@@ -43,13 +43,36 @@ theme_config:
     title_blog: Blog / Study Archive
     title_misc_list: Details
 
-soopr:
-  publish_token: "" # sign up at https://www.soopr.co to get your publish token and personalize share and reaction options
-
 highlighter: rouge
 
 sass:
   style: :compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - Makefile
+  - bin/
+  - README.md
+  - CHANGELOG.md
+  - CONTRIBUTING.md
+  - LICENSE.txt
+  - moonwalk.gemspec
+  - moonwalk_on_windows.md
+  - github_pages.md
+  - netlify.toml
+  - _screenshots/
+  - STMS2/build/
+  - STMS2/dist/
+  - STMS2/__pycache__/
+  - STMS2/templates/
+  - STMS2/app.py
+  - STMS2/STMS2.spec
+  - STMS2/STMS2.code-workspace
+  - STMS2/STMS2_Program.zip
+  - STMS2/매출현황.xlsx
+  - STMS2/재고관리프로그램 소스/
+  - STMS2/납품명세서_가상데이터_90개/
 
 plugins:
   - jekyll-feed

@@ -1,9 +1,11 @@
-﻿---
+---
 layout: post
 title: "[SQL] GROUP BY와 집계 함수 및 HAVING 절을 활용한 설비/공정 통계 분석"
 date: 2026-05-10
 category: Semiconductor Data Management
 permalink: /semiconductor/sql-groupby-aggregation/
+tags: [SQL, Semiconductor, Aggregation]
+toc: true
 ---
 
 # 1. SQL 집계 함수(Aggregate Functions) 핵심 개념

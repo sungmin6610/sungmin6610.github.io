@@ -3,3 +3,13 @@
 .jekyll-cache
 .sass-cache
 _site
+
+# Python & PyInstaller build artifacts
+__pycache__/
+*.py[cod]
+STMS2/build/
+STMS2/dist/
+STMS2/__pycache__/
+STMS2/STMS2_Program.zip
+STMS2/*.spec
+STMS2/*.code-workspace
